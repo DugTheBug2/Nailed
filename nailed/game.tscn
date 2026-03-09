@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://enyxc4fhe2bn"]
+
+[ext_resource type="PackedScene" uid="uid://14od11y6j3ex" path="res://Models/Pistol2.glb" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://ov75l1e7wxcb" path="res://Models/Pistol2.cs" id="2_e2o6t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_80nbo"]
+albedo_color = Color(0.80290985, 0.31251204, 0.2242856, 1)
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_80nbo"]
+ground_color = Color(0.6935538, 0.0023942161, 0.9104116, 1)
+
+[sub_resource type="Sky" id="Sky_e2o6t"]
+sky_material = SubResource("PhysicalSkyMaterial_80nbo")
+
+[sub_resource type="Environment" id="Environment_80nbo"]
+background_mode = 1
+background_color = Color(0.5294118, 0.80784315, 0.92156863, 1)
+background_energy_multiplier = 0.54
+sky = SubResource("Sky_e2o6t")
+ambient_light_source = 2
+ambient_light_color = Color(0.65834004, 0.6583399, 0.6583399, 1)
+
+[node name="Game" type="Node3D" unique_id=721340365]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1301570608]
+transform = Transform3D(7.8570905, 0, 0, 0, 0.6736286, 0, 0, 0, 1.7594886, -0.00049949996, 0.20654058, -0.3482628)
+material_override = SubResource("StandardMaterial3D_80nbo")
+size = Vector3(5, 1, 5)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=994860439]
+transform = Transform3D(0.9818496, -1.1430234e-10, 0.18966104, 0.0007183138, 0.99999285, -0.0037186134, -0.18965967, 0.0037873553, 0.98184264, -1.7723322, 6.075249, 45.86926)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=872702931]
+environment = SubResource("Environment_80nbo")
+
+[node name="Pistol3" parent="." unique_id=2076267843 instance=ExtResource("1_80nbo")]
+script = ExtResource("2_e2o6t")
